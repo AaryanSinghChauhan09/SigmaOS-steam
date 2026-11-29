@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# sigmaos-steam — SigmaOS Steam client launcher.
+#
+# Launches the Steam client, optionally with gamemode enabled for
+# lower-latency gaming. All arguments are forwarded.
+#
+# Usage:
+#   sigmaos-steam [steam-args...]     Launch steam
+#   sigmaos-steam --gamemode [...]    Launch with gamemoderun
+set -euo pipefail
+
+usage() {
+    cat <<'USAGE'
+sigmaos-steam — SigmaOS Steam client launcher
+
+Usage: sigmaos-steam [--gamemode] [steam-args...]
+
+Candidates: steam, steam-native
+Set SIGMAOS_STEAM_APPS="app1:app2" to override.
+USAGE
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    usage
+    exit 0
+fi
+
+gamemode=0
+args=()
+for a in "$@"; do
+    case "$a" in
+        --gamemode|-g) gamemode=1 ;;
+        *) args+=("$a") ;;
+    esac
+done
+
+IFS=':' read -ra apps <<< "${SIGMAOS_STEAM_APPS:-steam:steam-native}"
+steam=""
+for app in "${apps[@]}"; do
+    if command -v "$app" >/dev/null 2>&1; then steam="$app"; break; fi
+done
+[[ -n "$steam" ]] || { echo "[sigmaos-steam] steam not installed" >&2; exit 1; }
+
+if [[ $gamemode -eq 1 ]]; then
+    if command -v gamemoderun >/dev/null 2>&1; then
+        exec gamemoderun "$steam" "${args[@]}"
+    fi
+    echo "[sigmaos-steam] gamemode requested but gamemoderun not installed; launching normally" >&2
+fi
+exec "$steam" "${args[@]}"
