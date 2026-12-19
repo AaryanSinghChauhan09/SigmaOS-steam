@@ -1,6 +1,6 @@
 ---
 name: sigmaos-steam-maintenance
-description: Maintain SigmaOS-steam (sigmaos): Steam client launcher with optional gamemode.
+description: "Maintain SigmaOS-steam (sigmaos): Steam client launcher with optional gamemode."
 ---
 
 # SigmaOS-steam Maintenance & Parity Skill
