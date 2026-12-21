@@ -7,6 +7,17 @@
 - **Tests:** `tests/` present
 - **Provides:** `steam_launcher`
 
+## CLI
+
+```
+sigmaos-steam — SigmaOS Steam client launcher
+
+Usage: sigmaos-steam [--gamemode] [steam-args...]
+
+Candidates: steam, steam-native
+Set SIGMAOS_STEAM_APPS="app1:app2" to override.
+```
+
 ## Next milestone
 
 desktop integration
