@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  steam_launcher
+- Provides:  `steam_launcher`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
